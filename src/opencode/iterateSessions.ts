@@ -33,7 +33,7 @@ async function* pooled<T, R>(concurrency: number, items: T[], fn: (item: T) => P
 }
 
 export async function* iterateSessions() {
-  const sessions = opencode.db.prepare("SELECT * FROM session").all() as { id: string }[];
+  const sessions = opencode.db.prepare("SELECT * FROM session ORDER BY time_created ASC").all() as { id: string }[];
 
   yield* pooled(15, sessions, async (session) => {
     const sessionData = await retry(async () => {
